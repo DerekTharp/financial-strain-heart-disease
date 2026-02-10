@@ -1,0 +1,4 @@
+Analysis,N,Deaths,HR,CI,P
+<65 years_model3b,2660,568,1.25,1.03-1.51,0.0242
+>=65 years_model3b,4404,2826,1.03,0.92-1.16,0.5771
+interaction_term,N/A,N/A,1.37,1.12-1.67,0.0024

@@ -1,0 +1,196 @@
+{
+  "analysis_version": "v5",
+  "date": "2026-02",
+  "analyses_implemented": [
+    "Complete-case analysis with <2% missingness",
+    "PS matching with Model 3b covariates",
+    "Incident HD censoring for biennial ascertainment",
+    "CES-D as explicit confounder in Model 4b",
+    "Age interaction with binary and continuous tests",
+    "Cross-classification strain x SES",
+    "Absolute risk metrics (KM and standardized)",
+    "Category-specific dose-response"
+  ],
+  "sample": {
+    "n_total": 7219,
+    "n_high_strain": 1423,
+    "pct_high_strain": 19.711871450339384,
+    "n_deaths": 3466,
+    "mean_followup_years": 11.519167752524686,
+    "n_complete_case_model3b": 7064
+  },
+  "model1_unadjusted": {
+    "n": 7219,
+    "events": 3466,
+    "hr": 0.946465954229242,
+    "ci_lower": 0.869855189550385,
+    "ci_upper": 1.0298240595404091,
+    "p_value": 0.201399760998194
+  },
+  "model2_age_sex": {
+    "n": 7219,
+    "events": 3466,
+    "person_years": 83156.8720054757,
+    "hr": 1.3951237372675442,
+    "ci_lower": 1.2805190496693222,
+    "ci_upper": 1.5199853862306734,
+    "p_value": 2.6619632539948217e-14,
+    "model": "<lifelines.CoxPHFitter: fitted with 7219 total observations, 3753 right-censored observations>"
+  },
+  "primary_result_model3b": {
+    "n": 7064,
+    "events": 3394,
+    "person_years": 81437.75770020533,
+    "hr": 1.0952812962782297,
+    "ci_lower": 0.9994165853815589,
+    "ci_upper": 1.2003414147053786,
+    "p_value": 0.0514776561514566,
+    "model": "<lifelines.CoxPHFitter: fitted with 7064 total observations, 3670 right-censored observations>"
+  },
+  "age_interaction": {
+    "binary_p": 0.001208706873071457,
+    "continuous_p": 0.00045777895110887487,
+    "under65_hr": 1.2542939978122365,
+    "under65_ci_lower": 1.0347453091726495,
+    "under65_ci_upper": 1.5204257695120433,
+    "under65_p": 0.021006376004405542,
+    "over65_hr": 1.04249344459907,
+    "over65_ci_lower": 0.9376335243311307,
+    "over65_ci_upper": 1.1590803377122285,
+    "over65_p": 0.44165915257168065
+  },
+  "sensitivity_analyses": {
+    "model3_no_ses": {
+      "n": 7064,
+      "events": 3394,
+      "person_years": 81437.75770020533,
+      "hr": 1.1690321676899043,
+      "ci_lower": 1.0692042837127136,
+      "ci_upper": 1.2781806338712354,
+      "p_value": 0.0006052574995690027,
+      "model": "<lifelines.CoxPHFitter: fitted with 7064 total observations, 3670 right-censored observations>"
+    },
+    "ps_matched": {
+      "n": 2632,
+      "n_pairs": 1316,
+      "events": 1213,
+      "hr": 1.0405715173328824,
+      "ci_lower": 0.909997843046718,
+      "ci_upper": 1.189880933189056,
+      "p_value": 0.5610110113817419,
+      "covariates": "Model 3b covariates plus SRH"
+    },
+    "exclude_1yr": {
+      "n": 6940,
+      "events": 3270,
+      "person_years": 74426.56536618754,
+      "hr": 1.080965680863663,
+      "ci_lower": 0.9843625620748002,
+      "ci_upper": 1.1870492115650484,
+      "p_value": 0.10310407228392207,
+      "model": "<lifelines.CoxPHFitter: fitted with 6940 total observations, 3670 right-censored observations>"
+    },
+    "exclude_2yr": {
+      "n": 6697,
+      "events": 3086,
+      "person_years": 67588.1902806297,
+      "hr": 1.0452542095966406,
+      "ci_lower": 0.9483862895482296,
+      "ci_upper": 1.1520161928953492,
+      "p_value": 0.37240331310239716,
+      "model": "<lifelines.CoxPHFitter: fitted with 6697 total observations, 3611 right-censored observations>"
+    },
+    "cesd_confounder": {
+      "n": 6962,
+      "events": 3331,
+      "person_years": 80600.05612594113,
+      "hr": 1.0595512863916152,
+      "ci_lower": 0.9651418697968174,
+      "ci_upper": 1.1631957576666607,
+      "p_value": 0.22442982438124257,
+      "model": "<lifelines.CoxPHFitter: fitted with 6962 total observations, 3631 right-censored observations>"
+    }
+  },
+  "cardiac": {
+    "cause_specific": {
+      "n": 4956,
+      "events": 1310,
+      "person_years": 53490.52566735113,
+      "hr": 1.1808342130308527,
+      "ci_lower": 1.0197090427992601,
+      "ci_upper": 1.3674189206329208,
+      "p_value": 0.02637022278130258,
+      "model": "<lifelines.CoxPHFitter: fitted with 4956 total observations, 3646 right-censored observations>"
+    },
+    "<65 years": {
+      "n": 2192,
+      "events": 488,
+      "person_years": 27216.375085557836,
+      "hr": 1.1649327849003244,
+      "ci_lower": 0.9407787536407574,
+      "ci_upper": 1.4424947290570203,
+      "p_value": 0.16148557531708393,
+      "model": "<lifelines.CoxPHFitter: fitted with 2192 total observations, 1704 right-censored observations>"
+    },
+    ">=65 years": {
+      "n": 2764,
+      "events": 822,
+      "person_years": 26274.150581793292,
+      "hr": 1.1800387702838182,
+      "ci_lower": 0.9587889791377494,
+      "ci_upper": 1.4523440816197437,
+      "p_value": 0.11812216854356487,
+      "model": "<lifelines.CoxPHFitter: fitted with 2764 total observations, 1942 right-censored observations>"
+    }
+  },
+  "evalues": {
+    "Model 3": {
+      "hr": 1.1690321676899043,
+      "evalue": 1.6135589288684098,
+      "evalue_ci": 1.3412217768945003
+    },
+    "Model 3b (Primary)": {
+      "hr": 1.0952812962782297,
+      "evalue": 1.4183290043627934,
+      "evalue_ci": 1
+    },
+    "Model 4 (CES-D confounder)": {
+      "hr": 1.0595512863916152,
+      "evalue": 1.310743726768533,
+      "evalue_ci": 1
+    },
+    "Age <65": {
+      "hr": 1.2542939978122365,
+      "evalue": 1.8190589357603764,
+      "evalue_ci": 1.22435687443741
+    },
+    "Age >=65": {
+      "hr": 1.04249344459907,
+      "evalue": 1.2529670472977554,
+      "evalue_ci": 1
+    },
+    "PS-matched": {
+      "hr": 1.0405715173328824,
+      "evalue": 1.2460406521234266,
+      "evalue_ci": 1
+    }
+  },
+  "survival_probabilities": {
+    "times": [
+      5,
+      10,
+      15
+    ],
+    "high_strain": [
+      0.9190192928822042,
+      0.7681529412641595,
+      0.5502634745146199
+    ],
+    "low_strain": [
+      0.9257955993897988,
+      0.7859825297156717,
+      0.5796143107408868
+    ]
+  },
+  "dose_response_trend_p": 0.1774788739113712
+}

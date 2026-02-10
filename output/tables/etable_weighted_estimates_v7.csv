@@ -1,0 +1,5 @@
+Model,N,Deaths,HR,CI_Lower,CI_Upper,P,Age_Group
+Model 3b (LBQ-weighted),6808,3298,1.17,1.05,1.31,0.0048,
+"Model 3b (unweighted, same sample)",6808,3298,1.09,0.99,1.2,0.067,
+,2481,539,1.31,1.05,1.64,0.018,<65 years
+,4327,2759,1.09,0.96,1.24,0.1654,>=65 years

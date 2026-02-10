@@ -1,0 +1,75 @@
+{
+  "version": 7,
+  "date": "2026-02",
+  "new_analyses": [
+    "Proportional hazards diagnostics (Schoenfeld residuals)",
+    "Age-specific HRs with 95% CIs",
+    "Survey-weighted estimates",
+    "LBQ responder vs nonresponder comparison"
+  ],
+  "proportional_hazards": {
+    "exposure_test_stat": 1.7649905049518346,
+    "exposure_p": 0.18400326055220456,
+    "n_violations_p05": 3,
+    "note": "Based on Schoenfeld residuals with rank time transform"
+  },
+  "age_specific_hrs": [
+    {
+      "Age": 55,
+      "HR": 1.43,
+      "CI_Lower": 1.2,
+      "CI_Upper": 1.7,
+      "SE_logHR": 0.0883
+    },
+    {
+      "Age": 60,
+      "HR": 1.32,
+      "CI_Lower": 1.15,
+      "CI_Upper": 1.51,
+      "SE_logHR": 0.0694
+    },
+    {
+      "Age": 65,
+      "HR": 1.21,
+      "CI_Lower": 1.09,
+      "CI_Upper": 1.35,
+      "SE_logHR": 0.0545
+    },
+    {
+      "Age": 70,
+      "HR": 1.12,
+      "CI_Lower": 1.02,
+      "CI_Upper": 1.23,
+      "SE_logHR": 0.0474
+    },
+    {
+      "Age": 75,
+      "HR": 1.03,
+      "CI_Lower": 0.93,
+      "CI_Upper": 1.14,
+      "SE_logHR": 0.0514
+    },
+    {
+      "Age": 80,
+      "HR": 0.95,
+      "CI_Lower": 0.83,
+      "CI_Upper": 1.07,
+      "SE_logHR": 0.0645
+    }
+  ],
+  "continuous_age_interaction_p": 0.0004503889166981843,
+  "weighted_estimates": {
+    "model3b": {
+      "hr": 1.17420578200562,
+      "ci_lower": 1.0503146123669158,
+      "ci_upper": 1.3127106890271227,
+      "p": 0.004759827686638337
+    },
+    "n_with_weights": 6808
+  },
+  "selection_bias": {
+    "lbq_responded": 7432,
+    "other_wave8": 11037,
+    "max_smd": 0.14
+  }
+}

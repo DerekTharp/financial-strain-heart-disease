@@ -1,0 +1,5 @@
+Category,N,Deaths,HR_95CI,P
+No strain (ref),4534,2208,1.00 (ref),-
+"Yes, not upsetting",1262,590,0.99 (0.90-1.09),0.863
+Somewhat upsetting,1050,504,1.12 (1.01-1.24),0.030
+Very upsetting,373,164,1.00 (0.85-1.19),0.959

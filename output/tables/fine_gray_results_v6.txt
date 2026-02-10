@@ -1,0 +1,8 @@
+Fine-Gray Subdistribution Hazard Model Results
+Outcome: Incident Heart Disease
+Competing Event: Death without Heart Disease
+
+Financial Strain (high vs low/none):
+  SHR = 1.160
+  95% CI: 1.004 - 1.339
+  P = 0.0436

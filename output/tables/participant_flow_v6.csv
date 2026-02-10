@@ -1,0 +1,6 @@
+step,description,n,excluded,exclusion_reason,excluded_heart,excluded_stroke_only,excluded_other
+1,HRS 2006 (Wave 8) respondents,18469,0,,,,
+2,Returned LBQ with valid financial strain response,7432,11037,No valid LBQ financial strain response,,,
+3,Age ≥50 years at baseline,7219,213,Age <50 years,,,
+4,Complete covariate data (mortality analysis),7064,155,Missing covariates,,,
+5,Free of heart disease or stroke at baseline (cardiac analysis),4956,2108,Baseline heart disease or stroke,1629,257,222

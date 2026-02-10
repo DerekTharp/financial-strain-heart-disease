@@ -1,0 +1,224 @@
+{
+  "sample": {
+    "n_total": 7219,
+    "n_high_strain": 1423,
+    "pct_high_strain": 19.711871450339384,
+    "n_deaths": 3466,
+    "person_years": 90711.56468172485,
+    "mean_followup": 12.565669023649377,
+    "age_mean": 68.09807452555755,
+    "age_sd": 10.029677237917499,
+    "n_cvd_free": 5308,
+    "n_incident_heart": 1342
+  },
+  "mortality": {
+    "model1": {
+      "n": 7219,
+      "events": 3466,
+      "hr": 0.9679349174238109,
+      "ci_lower": 0.8895903414762816,
+      "ci_upper": 1.0531791552653893,
+      "p_value": 0.44917479752138956
+    },
+    "model2": {
+      "n": 7219,
+      "events": 3466,
+      "person_years": 90711.56468172485,
+      "hr": 1.440912435156978,
+      "ci_lower": 1.3223510079275944,
+      "ci_upper": 1.5701040293710702,
+      "p_value": 7.567847374888839e-17,
+      "model": "<lifelines.CoxPHFitter: fitted with 7219 total observations, 3753 right-censored observations>"
+    },
+    "model3": {
+      "n": 6874,
+      "events": 3312,
+      "person_years": 86292.87200547571,
+      "hr": 1.2031348540581366,
+      "ci_lower": 1.0987002567570783,
+      "ci_upper": 1.3174962580986656,
+      "p_value": 6.560038959909891e-05,
+      "model": "<lifelines.CoxPHFitter: fitted with 6874 total observations, 3562 right-censored observations>"
+    },
+    "model3b": {
+      "n": 6874,
+      "events": 3312,
+      "person_years": 86292.87200547571,
+      "hr": 1.1322632379136002,
+      "ci_lower": 1.0315857172805576,
+      "ci_upper": 1.2427663726386418,
+      "p_value": 0.008936372501125145,
+      "model": "<lifelines.CoxPHFitter: fitted with 6874 total observations, 3562 right-censored observations>"
+    },
+    "model4": {
+      "n": 6767,
+      "events": 3245,
+      "person_years": 85221.70020533881,
+      "hr": 1.1138433785166078,
+      "ci_lower": 1.0150852708736895,
+      "ci_upper": 1.2222097073652336,
+      "p_value": 0.02284357721387417,
+      "model": "<lifelines.CoxPHFitter: fitted with 6767 total observations, 3522 right-censored observations>"
+    },
+    "ps_matched": {
+      "n": 2624,
+      "n_pairs": 1312,
+      "events": 1189,
+      "hr": 1.0865603634711187,
+      "ci_lower": 0.9544570998449244,
+      "ci_upper": 1.236947604725566,
+      "p_value": 0.2094080329930594
+    },
+    "exclude_1yr": {
+      "n": 6755,
+      "events": 3193,
+      "person_years": 79470.0636550308,
+      "hr": 1.1193539226363374,
+      "ci_lower": 1.0177812594346172,
+      "ci_upper": 1.231063347361473,
+      "p_value": 0.020173499247881928,
+      "model": "<lifelines.CoxPHFitter: fitted with 6755 total observations, 3562 right-censored observations>"
+    },
+    "exclude_2yr": {
+      "n": 6579,
+      "events": 3017,
+      "person_years": 72798.96372347708,
+      "hr": 1.084804126227617,
+      "ci_lower": 0.9828173588422686,
+      "ci_upper": 1.197374040754328,
+      "p_value": 0.10611620605570338,
+      "model": "<lifelines.CoxPHFitter: fitted with 6579 total observations, 3562 right-censored observations>"
+    }
+  },
+  "mortality_age_stratified": {
+    "<65 years_model3": {
+      "n": 2559,
+      "events": 537,
+      "person_years": 38003.52361396304,
+      "hr": 1.3394722843862343,
+      "ci_lower": 1.1072240704681398,
+      "ci_upper": 1.620436231918519,
+      "p_value": 0.002626665372393501,
+      "model": "<lifelines.CoxPHFitter: fitted with 2559 total observations, 2022 right-censored observations>"
+    },
+    "\u226565 years_model3": {
+      "n": 4315,
+      "events": 2775,
+      "person_years": 48289.34839151266,
+      "hr": 1.1527661177202044,
+      "ci_lower": 1.0379407727310523,
+      "ci_upper": 1.2802943646458376,
+      "p_value": 0.007917529414204809,
+      "model": "<lifelines.CoxPHFitter: fitted with 4315 total observations, 1540 right-censored observations>"
+    },
+    "<65 years_model3b": {
+      "n": 2559,
+      "events": 537,
+      "person_years": 38003.52361396304,
+      "hr": 1.272718831527555,
+      "ci_lower": 1.0420633295279609,
+      "ci_upper": 1.5544287743611669,
+      "p_value": 0.018086684964527984,
+      "model": "<lifelines.CoxPHFitter: fitted with 2559 total observations, 2022 right-censored observations>"
+    },
+    "\u226565 years_model3b": {
+      "n": 4315,
+      "events": 2775,
+      "person_years": 48289.34839151266,
+      "hr": 1.089816961544788,
+      "ci_lower": 0.9794788982660004,
+      "ci_upper": 1.2125845812230716,
+      "p_value": 0.11427867478109603,
+      "model": "<lifelines.CoxPHFitter: fitted with 4315 total observations, 1540 right-censored observations>"
+    },
+    "interaction": {
+      "hr": 1.3231282889312324,
+      "p_value": 0.008098549311381625
+    }
+  },
+  "cardiac": {
+    "model3": {
+      "n": 5019,
+      "events": 1268,
+      "person_years": 60192.325804243665,
+      "hr": 1.2218424253671647,
+      "ci_lower": 1.054979990219267,
+      "ci_upper": 1.4150968987732475,
+      "p_value": 0.00748716590484551,
+      "model": "<lifelines.CoxPHFitter: fitted with 5019 total observations, 3751 right-censored observations>"
+    },
+    "model3b": {
+      "n": 5019,
+      "events": 1268,
+      "person_years": 60192.325804243665,
+      "hr": 1.205074591719271,
+      "ci_lower": 1.0362198751745706,
+      "ci_upper": 1.4014446223227641,
+      "p_value": 0.015439761681275326,
+      "model": "<lifelines.CoxPHFitter: fitted with 5019 total observations, 3751 right-censored observations>"
+    },
+    "<65 years_model3b": {
+      "n": 2163,
+      "events": 461,
+      "person_years": 29832.62559890486,
+      "hr": 1.204823195124235,
+      "ci_lower": 0.9646824948018657,
+      "ci_upper": 1.5047426892591342,
+      "p_value": 0.10039719995666552,
+      "model": "<lifelines.CoxPHFitter: fitted with 2163 total observations, 1702 right-censored observations>"
+    },
+    "\u226565 years_model3b": {
+      "n": 2856,
+      "events": 807,
+      "person_years": 30359.700205338813,
+      "hr": 1.207941607949433,
+      "ci_lower": 0.9783380355586513,
+      "ci_upper": 1.491430236975579,
+      "p_value": 0.07902689853309763,
+      "model": "<lifelines.CoxPHFitter: fitted with 2856 total observations, 2049 right-censored observations>"
+    }
+  },
+  "dose_response": {
+    "trend_p": 0.03417414706252523,
+    "categories": [
+      {
+        "Category": "Yes, not upsetting",
+        "HR": "1.02",
+        "CI_lower": "0.93",
+        "CI_upper": "1.12",
+        "P-value": "0.6855"
+      },
+      {
+        "Category": "Somewhat upsetting",
+        "HR": "1.18",
+        "CI_lower": "1.06",
+        "CI_upper": "1.30",
+        "P-value": "0.0025"
+      },
+      {
+        "Category": "Very upsetting",
+        "HR": "1.02",
+        "CI_lower": "0.86",
+        "CI_upper": "1.22",
+        "P-value": "0.7871"
+      }
+    ]
+  },
+  "evalues": {
+    "model3": {
+      "hr": 1.2031348540581366,
+      "evalue": 1.697501745133335,
+      "evalue_ci": 1.4280055823152773
+    },
+    "model3b": {
+      "hr": 1.1322632379136002,
+      "evalue": 1.5192474779247274,
+      "evalue_ci": 1.2120943730749125
+    },
+    "age_under65_model3b": {
+      "hr": 1.272718831527555,
+      "evalue": 1.8618660054979561,
+      "evalue_ci": 1.2514258219160166
+    }
+  }
+}

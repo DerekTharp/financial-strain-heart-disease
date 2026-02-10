@@ -1,0 +1,13 @@
+{
+  "N_total": 7219,
+  "N_high_strain": 1423,
+  "N_deaths": 3466,
+  "person_years": 90711.56468172536,
+  "mean_followup": 12.565669023649447,
+  "N_cvd_free": 5308,
+  "N_incident_heart": 1342,
+  "age_min": 50.0,
+  "age_max": 104.0,
+  "age_mean": 68.09807452555755,
+  "age_sd": 10.029677237917499
+}

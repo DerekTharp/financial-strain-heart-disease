@@ -1,0 +1,8 @@
+Model,N,Deaths,HR,CI,P
+Model 1: Unadjusted,7219,3466,0.95,0.87-1.03,0.20
+Model 2: Age + sex,7219,3466,1.40,1.28-1.52,<.001
+"Model 2b: + Race, SES (no health)",7208,3462,1.19,1.08-1.30,<.001
+Model 3: + Health behaviors/conditions,7064,3394,1.17,1.07-1.28,<.001
+Model 3b: + Income + wealth (PRIMARY),7064,3394,1.10,1.00-1.20,0.051
+Model 4: + Depressive symptoms,6962,3331,1.06,0.97-1.16,0.2244
+PS-matched,2632,1213,1.04,0.91-1.19,0.5610

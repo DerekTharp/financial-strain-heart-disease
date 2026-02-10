@@ -1,0 +1,4 @@
+Category,HR,CI_lower,CI_upper,P-value
+"Yes, not upsetting",1.02,0.93,1.12,0.6855
+Somewhat upsetting,1.18,1.06,1.30,0.0025
+Very upsetting,1.02,0.86,1.22,0.7871

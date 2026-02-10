@@ -1,0 +1,10 @@
+Model,N,Deaths,HR,CI,P
+Model 1: Unadjusted,7219,3466,0.95,0.87-1.03,0.2014
+Model 2: Age + Sex,7219,3466,1.40,1.28-1.52,<.001
+Model 3: Fully adjusted,7064,3394,1.17,1.07-1.28,0.0006
+Model 3b: + Income + Wealth (PRIMARY),7064,3394,1.10,1.00-1.20,0.0515
+Model 4: + CES-D (confounder),6962,3331,1.06,0.97-1.16,0.2244
+Model 4b: + All psychological,6956,3326,1.03,0.94-1.13,0.5760
+PS-matched,2632,1213,1.04,0.91-1.19,0.5610
+Excluding 1-year deaths,6940,3270,1.08,0.98-1.19,0.1031
+Excluding 2-year deaths,6697,3086,1.05,0.95-1.15,0.3724

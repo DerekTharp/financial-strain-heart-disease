@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+.eggs/
+
+# Data files (large / restricted use)
+*.dta
+*.sav
+*.csv
+!output/tables/*.csv
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Temporary
+*.tmp
+*.temp
+
+# Project-specific exclusions
+CLAUDE.md
+archive/
+submission/
+.claude/
+hrs-codebooks/
+randhrs1992_2022v1_STATA/
+randcams_2001_2021v1/
+manuscript/

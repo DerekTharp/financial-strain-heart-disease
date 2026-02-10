@@ -1,0 +1,17 @@
+Variable,SMD_Before,SMD_After
+age,-0.427,0.03
+female,0.217,0.013
+race_nh_black,0.18,-0.002
+race_hispanic,0.145,-0.052
+race_nh_other,0.044,0.021
+education_yrs,-0.221,0.04
+married_partnered,-0.27,0.002
+current_smoker,0.216,0.0
+bmi,0.245,-0.007
+baseline_hypertension,0.088,0.018
+baseline_diabetes,0.169,-0.03
+baseline_heart,0.123,0.002
+baseline_stroke,0.098,-0.005
+asinh_income,-0.424,-0.007
+asinh_wealth,-0.585,-0.044
+srh_fairpoor,0.415,-0.026

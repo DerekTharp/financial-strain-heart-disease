@@ -1,0 +1,10 @@
+Characteristic,LBQ_Responders,Other_Wave8,SMD,N_LBQ_Responders,N_Other_Wave8
+"Age, years",67.44,68.36,-0.083,7432,11037
+"Female, %",0.59,0.59,-0.012,7432,11037
+"Education, years",12.65,12.2,0.14,7432,11037
+Household income (asinh),11.23,11.07,0.126,7432,11037
+Total wealth (asinh),11.63,11.19,0.086,7432,11037
+"Hypertension, %",0.54,0.56,-0.039,7432,11037
+"Diabetes, %",0.19,0.19,-0.017,7432,11037
+"Heart disease, %",0.22,0.25,-0.06,7432,11037
+"Stroke, %",0.07,0.1,-0.108,7432,11037

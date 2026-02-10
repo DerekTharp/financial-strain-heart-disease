@@ -1,0 +1,5 @@
+Category,HR,CI,P
+No strain (ref),1.00,ref,-
+"Yes, not upsetting",1.01,0.92-1.12,0.774
+Somewhat upsetting,1.16,1.05-1.29,0.004
+Very upsetting,0.98,0.83-1.17,0.856

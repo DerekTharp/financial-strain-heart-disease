@@ -1,0 +1,12 @@
+Model,N,Deaths,HR,CI_lower,CI_upper,P
+Model 1: Unadjusted,7219,3466,0.97,0.89,1.05,0.4492
+Model 2: Age + Sex,7219,3466,1.33,1.20,1.48,<.001
+Model 3: Fully adjusted,6874,3312,1.12,1.00,1.25,0.0428
+Model 3b: + Income + Wealth,6874,3312,1.06,0.95,1.19,0.2990
+Model 3b + Psychological,6767,3245,1.02,0.91,1.15,0.6869
+Propensity score matched,2624,1189,1.09,0.95,1.24,0.2094
+Excluding 1-year deaths,6755,3193,1.11,0.99,1.23,0.0695
+Excluding 2-year deaths,6579,3017,0.88,0.80,0.97,0.0138
+RCS for age,6874,3312,1.12,1.02,1.23,0.0137
+Age as time scale,6874,3312,1.17,1.07,1.28,<.001
+Single imputation,7219,3466,1.10,1.00,1.20,0.0389
