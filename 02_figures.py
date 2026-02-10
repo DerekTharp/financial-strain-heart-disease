@@ -36,6 +36,9 @@ def format_p(p, prefix=True):
         val = '<.001'
     elif p < 0.01:
         val = f'{p:.3f}'[1:]
+    elif 0.045 < p < 0.055:
+        # Report borderline P values to 3 decimals for clarity
+        val = f'{p:.3f}'[1:]
     else:
         val = f'{round(p, 2):.2f}'[1:]
     if prefix:
@@ -60,6 +63,7 @@ print("FIGURE 1: Kaplan-Meier Mortality Curves (Revised)")
 print("="*80)
 
 fig, ax = plt.subplots(figsize=(10, 7), dpi=150)
+fig.subplots_adjust(bottom=0.22)
 
 # Use complete cases for KM
 km_vars = ['followup_years', 'died', 'fin_strain_binary']
@@ -96,7 +100,7 @@ ax.legend(loc='lower left', fontsize=10, frameon=True, fancybox=False, edgecolor
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
 
-# Add number at risk table
+# Add number at risk table below the plot
 time_points = [0, 4, 8, 12, 16]
 n_at_risk_no = []
 n_at_risk_yes = []
@@ -105,22 +109,22 @@ for t in time_points:
     n_at_risk_no.append(int((df_no['followup_years'] >= t).sum()))
     n_at_risk_yes.append(int((df_yes['followup_years'] >= t).sum()))
 
-# Add risk table below plot
-ax2 = ax.twiny()
-ax2.set_xlim(ax.get_xlim())
-ax2.set_xticks([])
-
-# Text for numbers at risk
-y_base = 0.35
-ax.text(-0.5, y_base, 'No. at risk', fontsize=9, fontweight='bold', ha='right', transform=ax.get_xaxis_transform())
-ax.text(-0.5, y_base - 0.06, 'No/Low strain', fontsize=9, ha='right', color='#2166AC', transform=ax.get_xaxis_transform())
-ax.text(-0.5, y_base - 0.12, 'High strain', fontsize=9, ha='right', color='#B2182B', transform=ax.get_xaxis_transform())
+# Place risk table in the space below the axes using figure-level transforms
+y_header = -0.14
+y_row1 = -0.22
+y_row2 = -0.30
+ax.text(-0.5, y_header, 'No. at risk', fontsize=9, fontweight='bold', ha='right',
+        transform=ax.get_xaxis_transform(), clip_on=False)
+ax.text(-0.5, y_row1, 'No/Low strain', fontsize=9, ha='right', color='#2166AC',
+        transform=ax.get_xaxis_transform(), clip_on=False)
+ax.text(-0.5, y_row2, 'High strain', fontsize=9, ha='right', color='#B2182B',
+        transform=ax.get_xaxis_transform(), clip_on=False)
 
 for i, t in enumerate(time_points):
-    ax.text(t, y_base - 0.06, str(n_at_risk_no[i]), fontsize=9, ha='center', color='#2166AC', transform=ax.get_xaxis_transform())
-    ax.text(t, y_base - 0.12, str(n_at_risk_yes[i]), fontsize=9, ha='center', color='#B2182B', transform=ax.get_xaxis_transform())
-
-plt.tight_layout()
+    ax.text(t, y_row1, str(n_at_risk_no[i]), fontsize=9, ha='center', color='#2166AC',
+            transform=ax.get_xaxis_transform(), clip_on=False)
+    ax.text(t, y_row2, str(n_at_risk_yes[i]), fontsize=9, ha='center', color='#B2182B',
+            transform=ax.get_xaxis_transform(), clip_on=False)
 
 # Save
 for fmt in ['pdf', 'png']:
@@ -282,12 +286,20 @@ print("\n" + "="*80)
 print("eFigure 4: Kaplan-Meier Cardiac Curves (Revised)")
 print("="*80)
 
-# Filter to CVD-free at baseline
+# Filter to CVD-free at baseline with complete covariates (matching N=4956 in Cox models)
+cardiac_model_covars = ['age', 'female', 'race_nh_black', 'race_hispanic', 'race_nh_other',
+                        'education_yrs', 'married_partnered', 'current_smoker', 'bmi',
+                        'baseline_hypertension', 'baseline_diabetes',
+                        'asinh_income', 'asinh_wealth']
 df_cardiac = df[(df['baseline_heart'] == 0) & (df['baseline_stroke'] == 0)].copy()
-df_cardiac = df_cardiac[['cardiac_followup_years', 'incident_heart', 'fin_strain_binary']].dropna()
+cardiac_keep = ['cardiac_followup_years', 'incident_heart', 'fin_strain_binary'] + cardiac_model_covars
+df_cardiac = df_cardiac[cardiac_keep].dropna()
+df_cardiac = df_cardiac[df_cardiac['cardiac_followup_years'] > 0]
+df_cardiac = df_cardiac[['cardiac_followup_years', 'incident_heart', 'fin_strain_binary']].copy()
 df_cardiac = df_cardiac.rename(columns={'cardiac_followup_years': 'followup_years'})
 
 fig, ax = plt.subplots(figsize=(10, 7), dpi=150)
+fig.subplots_adjust(bottom=0.22)
 
 # Fit KM curves
 kmf_no = KaplanMeierFitter()
@@ -331,7 +343,7 @@ ax.legend(loc='upper left', fontsize=10, frameon=True, fancybox=False, edgecolor
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
 
-# Number at risk
+# Number at risk below the plot
 time_points = [0, 4, 8, 12, 16]
 n_at_risk_no_c = []
 n_at_risk_yes_c = []
@@ -340,16 +352,21 @@ for t in time_points:
     n_at_risk_no_c.append(int((df_c_no['followup_years'] >= t).sum()))
     n_at_risk_yes_c.append(int((df_c_yes['followup_years'] >= t).sum()))
 
-y_base = -0.08
-ax.text(-0.5, y_base, 'No. at risk', fontsize=9, fontweight='bold', ha='right', transform=ax.get_xaxis_transform())
-ax.text(-0.5, y_base - 0.06, 'No/Low strain', fontsize=9, ha='right', color='#2166AC', transform=ax.get_xaxis_transform())
-ax.text(-0.5, y_base - 0.12, 'High strain', fontsize=9, ha='right', color='#B2182B', transform=ax.get_xaxis_transform())
+y_header = -0.14
+y_row1 = -0.22
+y_row2 = -0.30
+ax.text(-0.5, y_header, 'No. at risk', fontsize=9, fontweight='bold', ha='right',
+        transform=ax.get_xaxis_transform(), clip_on=False)
+ax.text(-0.5, y_row1, 'No/Low strain', fontsize=9, ha='right', color='#2166AC',
+        transform=ax.get_xaxis_transform(), clip_on=False)
+ax.text(-0.5, y_row2, 'High strain', fontsize=9, ha='right', color='#B2182B',
+        transform=ax.get_xaxis_transform(), clip_on=False)
 
 for i, t in enumerate(time_points):
-    ax.text(t, y_base - 0.06, str(n_at_risk_no_c[i]), fontsize=9, ha='center', color='#2166AC', transform=ax.get_xaxis_transform())
-    ax.text(t, y_base - 0.12, str(n_at_risk_yes_c[i]), fontsize=9, ha='center', color='#B2182B', transform=ax.get_xaxis_transform())
-
-plt.tight_layout()
+    ax.text(t, y_row1, str(n_at_risk_no_c[i]), fontsize=9, ha='center', color='#2166AC',
+            transform=ax.get_xaxis_transform(), clip_on=False)
+    ax.text(t, y_row2, str(n_at_risk_yes_c[i]), fontsize=9, ha='center', color='#B2182B',
+            transform=ax.get_xaxis_transform(), clip_on=False)
 
 for fmt in ['pdf', 'png']:
     plt.savefig(FIGURES_DIR / f'eFigure4_KM_Cardiac_v5.{fmt}',
